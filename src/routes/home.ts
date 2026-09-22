@@ -11,6 +11,9 @@ export function homeRoute(context: RequestContext): Response {
         health: 'GET /health',
         example: 'POST /api/example',
       },
+      examples: {
+        telegramBotWebhook: 'POST /webhooks/telegram',
+      },
     },
     meta: {
       requestId: context.requestId,

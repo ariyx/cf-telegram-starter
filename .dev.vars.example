@@ -1,0 +1,6 @@
+# Create .dev.vars manually when an optional integration needs local secrets.
+# Never commit .dev.vars.
+#
+# Optional Telegram bot example:
+# TELEGRAM_BOT_TOKEN=replace-me
+# TELEGRAM_WEBHOOK_SECRET=replace-me

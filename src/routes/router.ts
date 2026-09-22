@@ -1,3 +1,4 @@
+import { telegramWebhookExampleRoute } from '../examples/telegram-bot/route';
 import { AppError } from '../lib/errors';
 import { exampleRoute } from './example';
 import { healthRoute } from './health';
@@ -16,6 +17,7 @@ const routes: readonly Route[] = [
   { method: 'GET', path: '/', handler: homeRoute },
   { method: 'GET', path: '/health', handler: healthRoute },
   { method: 'POST', path: '/api/example', handler: exampleRoute },
+  { method: 'POST', path: '/webhooks/telegram', handler: telegramWebhookExampleRoute },
 ];
 
 export async function routeRequest(context: RequestContext): Promise<Response> {
