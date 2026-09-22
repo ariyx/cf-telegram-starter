@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cf-telegram-starter",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-22",
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+  },
+  "vars": {
+    "APP_ENV": "production",
+    "APP_NAME": "cf-telegram-starter",
+    "LOG_LEVEL": "info",
+  },
+
+  // Enable a Cron Trigger when the scheduled example should run remotely:
+  // "triggers": {
+  //   "crons": ["0 * * * *"]
+  // }
+
+  // Queue bindings are intentionally omitted from v0.1 because they require
+  // account resources. See docs/DEPLOYMENT.md for an opt-in example.
+}
