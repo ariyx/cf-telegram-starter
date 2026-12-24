@@ -93,6 +93,7 @@ To manually test the real integration locally, provide both values in `.dev.vars
 
 - Never log the bot token, webhook secret, authorization headers, or raw Telegram update.
 - Validate the webhook secret before parsing the request body.
+- Webhook JSON bodies over 1 MiB return `PAYLOAD_TOO_LARGE` (HTTP 413) before parsing or calling Telegram.
 - Telegram webhook delivery is at least once. A timeout or lost acknowledgement can duplicate a
   reply until persistent update-id deduplication is added.
 - The example bounds its direct Telegram API call with a timeout and does not start detached work.
