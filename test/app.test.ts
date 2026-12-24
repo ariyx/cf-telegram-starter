@@ -246,6 +246,40 @@ describe('HTTP application', () => {
     expect(cancelled).toBe(true);
   });
 
+  it('copies short stream views before a reused backing buffer changes', async () => {
+    const backing = new Uint8Array(2 * 1024 * 1024);
+    const parts = ['{"message":', '"hello"}'];
+    let index = 0;
+    const stream = new ReadableStream<Uint8Array>(
+      {
+        pull(controller) {
+          const part = parts[index++];
+          if (part === undefined) {
+            controller.close();
+            return;
+          }
+          const encoded = new TextEncoder().encode(part);
+          backing.set(encoded);
+          controller.enqueue(backing.subarray(0, encoded.length));
+        },
+      },
+      { highWaterMark: 0 },
+    );
+    const response = await handleRequest(
+      new Request('https://example.test/api/example', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: stream,
+        duplex: 'half',
+      } as RequestInit & { duplex: 'half' }),
+      env,
+      runtime,
+    );
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ data: { normalized: 'hello' } });
+  });
+
   it('accepts JSON with a charset parameter', async () => {
     const response = await request('/api/example', {
       method: 'POST',

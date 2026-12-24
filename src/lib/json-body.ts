@@ -22,7 +22,7 @@ export async function parseJsonBody(request: Request, maxBytes: number): Promise
         void reader.cancel().catch(() => undefined);
         throw new AppError(413, 'PAYLOAD_TOO_LARGE', 'Request body is too large.');
       }
-      chunks.push(value);
+      chunks.push(value.slice());
     }
   } catch (error) {
     if (error instanceof AppError) throw error;
