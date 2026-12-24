@@ -47,6 +47,9 @@ npm run check
 npm run test:coverage
 ```
 
+The example API accepts JSON request bodies up to 8 KiB and counts message length in Unicode code
+points (maximum 200). Oversized bodies return `PAYLOAD_TOO_LARGE` (HTTP 413).
+
 ## Deployment
 
 Authenticate with Cloudflare, review the generated deployment, then deploy:
