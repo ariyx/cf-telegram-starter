@@ -103,6 +103,30 @@ describe('optional Telegram bot example', () => {
     expect(telegramFetch).not.toHaveBeenCalled();
   });
 
+  it('rejects a JSON-like content type before calling Telegram', async () => {
+    const webhook = webhookRequest(
+      JSON.stringify({ message: { chat: { id: 1 }, text: 'hi' } }),
+      WEBHOOK_SECRET,
+    );
+    webhook.headers.set('content-type', 'application/jsonp');
+    const response = await handleRequest(webhook, telegramEnv, runtime);
+
+    expect(response.status).toBe(415);
+    expect(await response.json()).toMatchObject({ error: { code: 'UNSUPPORTED_MEDIA_TYPE' } });
+    expect(telegramFetch).not.toHaveBeenCalled();
+  });
+
+  it('rejects oversized webhook updates without calling Telegram', async () => {
+    const response = await request(
+      JSON.stringify({ padding: 'x'.repeat(1024 * 1024) }),
+      WEBHOOK_SECRET,
+    );
+
+    expect(response.status).toBe(413);
+    expect(await response.json()).toMatchObject({ error: { code: 'PAYLOAD_TOO_LARGE' } });
+    expect(telegramFetch).not.toHaveBeenCalled();
+  });
+
   it('sends the welcome message for /start', async () => {
     const response = await request(
       JSON.stringify({

@@ -10,6 +10,6 @@ export function processExample(message: string): ExampleResult {
   return {
     original: message,
     normalized,
-    length: normalized.length,
+    length: Array.from(normalized).length,
   };
 }
